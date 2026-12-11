@@ -4,7 +4,7 @@ metadata:
   name: hpa-lab-service
 spec:
   selector:
-    app: hpa-lab
+    app: web-server
   ports:
     - protocol: TCP
       port: 80

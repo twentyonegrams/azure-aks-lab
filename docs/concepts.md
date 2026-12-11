@@ -2,14 +2,14 @@
 
 | Term | Definition |
 |---|---|
-| ClusterIP | TBA |
-| endpoints | TBA |
+| ClusterIP | The default **Service** type in Kubernetes. It is an IP address that is reachable only from inside the cluster. ClusterIP provides one stable address that other pods call to reach the *set* of pods behind the **Service**, whichever pods those are currently   |
+| endpoints | The pods' IP:port pairs behind the Kubernetes **Service**. The selector keeps the list of IP:port pairs current as pods come and go |
 
 # Concepts and Comparison
 1. What Terraform builds
     - It provisions resources with the defined provider
     - In the case of this repo, the *providers.tf* declares hashicorp/azurerm plugin as the required provider, so it is provisioning resources through Azure Resource Manager (ARM) Azure's API
-    - Because *main.tf* defines aks_cluster_tf as the resource type **azurerm_kubernetes_cluster** that makes the resulting cluster to be a Kubernetes cluster 
+    - Because *main.tf* defines aks_cluster_tf as the resource type **azurerm_kubernetes_cluster** that makes the resulting cluster a Kubernetes cluster 
 2. "service" vs. **Service**
     - "service" in the everyday word
         - the app a client called
@@ -24,3 +24,7 @@
     - targetPort
         - the port of the **pod's** own IP that the container listens on
     - For a ClusterIP **Service** it's the frontend port and the backend port of an internal load balancer. Both sit on *private* addresses
+
+# Troubleshooting
+1. If the selector of a **Service** matches no pod's labels, the list of endpoints the **Service** returns will be empty and no error will be reported
+    - Diagnose: compare `Selector` in `kubectl describe service <name>` with `Labels` in `kubectl describe pod <name>`. The **Service** matches the labels from the Deployment's `spec.template.metadata.labels`, not its `metadata.labels`

@@ -25,6 +25,14 @@
         - the port of the **pod's** own IP that the container listens on
     - For a ClusterIP **Service** it's the frontend port and the backend port of an internal load balancer. Both sit on *private* addresses
 
+4. calling a pod by its pod IP vs. calling it through the Service's ClusterIP
+    - call by pod's IP
+        - directly reference individual pod
+    - call by the Service's ClusterIP
+        - referencing a stable IP that remains unchanged even if individual pod has been taken down and replaced.
+    - the ClusterIP gives two things a pod IP can't
+        - an address that **survives replacement**, and an address that **covers the whole set**
+
 # Troubleshooting
 1. If the selector of a **Service** matches no pod's labels, the list of endpoints the **Service** returns will be empty and no error will be reported
     - Diagnose: compare `Selector` in `kubectl describe service <name>` with `Labels` in `kubectl describe pod <name>`. The **Service** matches the labels from the Deployment's `spec.template.metadata.labels`, not its `metadata.labels`
